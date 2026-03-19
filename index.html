@@ -144,10 +144,6 @@
     gap: 28px;
   }
 
-  .main > div:first-child h2:first-child {
-    margin-top: 0;
-  }
-
   /* ================================================================
      EXPERIENCE ROLES
      ================================================================ */
@@ -305,23 +301,13 @@
   }
 
   /* ================================================================
-     PAGE BREAK
-     ================================================================ */
-  .page-break {
-    height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  /* ================================================================
      PRINT
      ================================================================ */
   @media print {
     body { padding: 0; background: white; }
     .tag { background: #f9fafb; border-color: #d1d5db; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .page-break { break-after: page; page-break-after: always; }
+    .page-break { break-before: page; page-break-before: always; }
     .role, .project { break-inside: avoid; page-break-inside: avoid; }
     h2 { break-after: avoid; page-break-after: avoid; }
   }
@@ -353,74 +339,72 @@
     servers, and LLM orchestration systems.
   </p>
 
-  <h2>Experience</h2>
-
-  <div class="role">
-    <div class="role-header">
-      <span class="role-title">Datafund (EU) &mdash; Lead Engineer, Decentralized Storage</span>
-      <span class="role-date">Nov 2021 &ndash; Aug 2025</span>
-    </div>
-    <div class="role-sub">Go &middot; Swarm &middot; Ethereum &middot; Remote</div>
-    <ul>
-      <li><strong>Primary author of FairOS-dfs</strong> &mdash; decentralized file system built on Swarm; 29 stars, 12 forks, Apache-2.0.</li>
-      <li>Architected pod-based storage, user management, ACL (Access Control Trie), group drives, and ENS-based authentication from the ground up.</li>
-      <li>Built HTTP REST API layer with OpenAPI docs, WASM compilation target, and FUSE client for desktop mounting.</li>
-      <li>Contributed upstream fixes to <strong>ethersphere/bee</strong> (Swarm's core Go client).</li>
-      <li>Implemented Web3 data assetization workflows and Git integration for decentralized repo storage.</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <span class="role-title">Datahop Labs (UK) &mdash; Go Engineer, P2P / IPFS</span>
-      <span class="role-date">Apr 2021 &ndash; Mar 2023</span>
-    </div>
-    <div class="role-sub">Go &middot; IPFS &middot; libp2p &middot; Contract / Remote</div>
-    <ul>
-      <li><strong>Primary contributor to datahop/ipfs-lite</strong> &mdash; lightweight IPFS node for resource-constrained environments.</li>
-      <li>Implemented peer discovery (mDNS, DHT), content routing, and data exchange protocols optimized for mobile and low-bandwidth networks.</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <span class="role-title">SWRM Labs (US) &mdash; Software Engineer, Go Backend</span>
-      <span class="role-date">Nov 2019 &ndash; Mar 2021</span>
-    </div>
-    <div class="role-sub">Go &middot; Distributed Systems &middot; Remote</div>
-    <ul>
-      <li>Built production backend services for distributed networking infrastructure with focus on reliability and fault tolerance.</li>
-      <li>Participated in system design for long-term architecture of decentralized platform components.</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <span class="role-title">Math &amp; Cody &mdash; Open Source Backend Consultant</span>
-      <span class="role-date">Dec 2018 &ndash; Nov 2019</span>
-    </div>
-    <div class="role-sub">Go &middot; IPFS &middot; Remote</div>
-    <ul>
-      <li>Built the Go backend for IPFSdrop, a local P2P file-sharing application.</li>
-      <li>Contributed to open-source P2P projects and Go-based system design.</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <span class="role-title">Adience &mdash; Web Developer</span>
-      <span class="role-date">Feb 2017 &ndash; Jul 2018</span>
-    </div>
-    <ul>
-      <li>Built web applications across client projects; gained production experience in full-stack development and deployment.</li>
-    </ul>
-  </div>
-
-  <div class="page-break"></div>
-
   <div class="main">
     <div>
-      <h2>AI &amp; Agentic Development</h2>
+      <h2>Experience</h2>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Datafund (EU) &mdash; Lead Engineer, Decentralized Storage</span>
+          <span class="role-date">Nov 2021 &ndash; Aug 2025</span>
+        </div>
+        <div class="role-sub">Go &middot; Swarm &middot; Ethereum &middot; Remote</div>
+        <ul>
+          <li><strong>Primary author of FairOS-dfs</strong> &mdash; decentralized file system built on Swarm; 29 stars, 12 forks, Apache-2.0.</li>
+          <li>Architected pod-based storage, user management, ACL (Access Control Trie), group drives, and ENS-based authentication from the ground up.</li>
+          <li>Built HTTP REST API layer with OpenAPI docs, WASM compilation target, and FUSE client for desktop mounting.</li>
+          <li>Contributed upstream fixes to <strong>ethersphere/bee</strong> (Swarm's core Go client).</li>
+          <li>Implemented Web3 data assetization workflows and Git integration for decentralized repo storage.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Datahop Labs (UK) &mdash; Go Engineer, P2P / IPFS</span>
+          <span class="role-date">Apr 2021 &ndash; Mar 2023</span>
+        </div>
+        <div class="role-sub">Go &middot; IPFS &middot; libp2p &middot; Contract / Remote</div>
+        <ul>
+          <li><strong>Primary contributor to datahop/ipfs-lite</strong> &mdash; lightweight IPFS node for resource-constrained environments.</li>
+          <li>Implemented peer discovery (mDNS, DHT), content routing, and data exchange protocols optimized for mobile and low-bandwidth networks.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">SWRM Labs (US) &mdash; Software Engineer, Go Backend</span>
+          <span class="role-date">Nov 2019 &ndash; Mar 2021</span>
+        </div>
+        <div class="role-sub">Go &middot; Distributed Systems &middot; Remote</div>
+        <ul>
+          <li>Built production backend services for distributed networking infrastructure with focus on reliability and fault tolerance.</li>
+          <li>Participated in system design for long-term architecture of decentralized platform components.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Math &amp; Cody &mdash; Open Source Backend Consultant</span>
+          <span class="role-date">Dec 2018 &ndash; Nov 2019</span>
+        </div>
+        <div class="role-sub">Go &middot; IPFS &middot; Remote</div>
+        <ul>
+          <li>Built the Go backend for IPFSdrop, a local P2P file-sharing application.</li>
+          <li>Contributed to open-source P2P projects and Go-based system design.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Adience &mdash; Web Developer</span>
+          <span class="role-date">Feb 2017 &ndash; Jul 2018</span>
+        </div>
+        <ul>
+          <li>Built web applications across client projects; gained production experience in full-stack development and deployment.</li>
+        </ul>
+      </div>
+
+      <h2 class="page-break">AI &amp; Agentic Development</h2>
 
       <div class="role">
         <div class="role-header">
