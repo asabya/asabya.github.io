@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sabyasachi Patra — Senior Go Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:        #18181b;
+    --ink-mid:    #3f3f46;
+    --ink-soft:   #52525b;
+    --ink-muted:  #71717a;
+    --rule:       #d4d4d8;
+    --rule-light: #e4e4e7;
+    --surface:    #f4f4f5;
+    --bg:         #ffffff;
+    --serif:      'Cormorant Garamond', 'Georgia', serif;
+    --sans:       'Figtree', 'Segoe UI', sans-serif;
+    --mono:       'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.48;
+    font-size: 12.5px;
+    max-width: 210mm;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+
+  /* ================================================================
+     HEADER
+     ================================================================ */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .header h1 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .status {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .contact {
+    text-align: right;
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .contact a {
+    color: var(--ink-soft);
+  }
+  .contact a:hover {
+    color: var(--ink);
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 3px;
+  }
+
+  /* ================================================================
+     SUMMARY
+     ================================================================ */
+  .summary {
+    margin: 14px 0 4px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+    font-size: 12.5px;
+  }
+
+  /* ================================================================
+     SECTION HEADINGS
+     ================================================================ */
+  h2 {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* ================================================================
+     TWO-COLUMN LAYOUT
+     ================================================================ */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 256px;
+    gap: 28px;
+  }
+
+  .main > div:first-child h2:first-child {
+    margin-top: 0;
+  }
+
+  /* ================================================================
+     EXPERIENCE ROLES
+     ================================================================ */
+  .role {
+    margin-bottom: 11px;
+  }
+
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .role-title {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .role-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .role-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  ul {
+    margin: 4px 0 0 14px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 2px;
+    color: var(--ink-mid);
+    line-height: 1.45;
+  }
+
+  li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  li code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: var(--surface);
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: var(--ink-mid);
+  }
+
+  /* ================================================================
+     SIDEBAR
+     ================================================================ */
+  .sidebar {
+    padding-left: 24px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .sidebar h2:first-child {
+    margin-top: 0;
+  }
+
+  /* Skills */
+  .skills-group {
+    margin-bottom: 7px;
+  }
+
+  .skills-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+
+  .skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    background: var(--surface);
+    border: 1px solid var(--rule-light);
+    padding: 1.5px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* Projects */
+  .project {
+    margin-bottom: 9px;
+  }
+
+  .project-name {
+    font-weight: 600;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+
+  .project-desc {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 1px;
+    line-height: 1.4;
+  }
+
+  .project-tech {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Education & Highlights */
+  .edu-item {
+    margin-bottom: 5px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  .edu-item strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .edu-item .year {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .highlight {
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ================================================================
+     PAGE BREAK
+     ================================================================ */
+  .page-break {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* ================================================================
+     PRINT
+     ================================================================ */
+  @media print {
+    body { padding: 0; background: white; }
+    .tag { background: #f9fafb; border-color: #d1d5db; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-break { break-after: page; page-break-after: always; }
+    .role, .project { break-inside: avoid; page-break-inside: avoid; }
+    h2 { break-after: avoid; page-break-after: avoid; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div>
+      <h1>Sabyasachi Patra</h1>
+      <div class="subtitle">Senior Go Engineer &mdash; Distributed Systems, P2P &amp; AI Agent Infrastructure</div>
+      <div class="status">Available for opportunities &mdash; remote, contract or full-time</div>
+    </div>
+    <div class="contact">
+      <div>Kolkata, India &middot; Open to Remote (EU / US)</div>
+      <div><span class="contact-label">mail</span> <a href="mailto:asabya@gmail.com">asabya@gmail.com</a></div>
+      <div><span class="contact-label">github</span> <a href="https://github.com/asabya">github.com/asabya</a></div>
+      <div><span class="contact-label">linkedin</span> <a href="https://linkedin.com/in/sab94">linkedin.com/in/sab94</a></div>
+    </div>
+  </div>
+
+  <p class="summary">
+    Senior Go engineer with 8+ years building production distributed systems,
+    decentralized storage, and P2P networking infrastructure.
+    Primary author of FairOS-dfs and contributor to Ethereum Swarm's Bee client.
+    Now applying deep protocol-level systems expertise to AI agent
+    infrastructure&mdash;building decentralized agent marketplaces, MCP tool
+    servers, and LLM orchestration systems.
+  </p>
+
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="role-header">
+      <span class="role-title">Datafund (EU) &mdash; Lead Engineer, Decentralized Storage</span>
+      <span class="role-date">Nov 2021 &ndash; Aug 2025</span>
+    </div>
+    <div class="role-sub">Go &middot; Swarm &middot; Ethereum &middot; Remote</div>
+    <ul>
+      <li><strong>Primary author of FairOS-dfs</strong> &mdash; decentralized file system built on Swarm; 29 stars, 12 forks, Apache-2.0.</li>
+      <li>Architected pod-based storage, user management, ACL (Access Control Trie), group drives, and ENS-based authentication from the ground up.</li>
+      <li>Built HTTP REST API layer with OpenAPI docs, WASM compilation target, and FUSE client for desktop mounting.</li>
+      <li>Contributed upstream fixes to <strong>ethersphere/bee</strong> (Swarm's core Go client).</li>
+      <li>Implemented Web3 data assetization workflows and Git integration for decentralized repo storage.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <span class="role-title">Datahop Labs (UK) &mdash; Go Engineer, P2P / IPFS</span>
+      <span class="role-date">Apr 2021 &ndash; Mar 2023</span>
+    </div>
+    <div class="role-sub">Go &middot; IPFS &middot; libp2p &middot; Contract / Remote</div>
+    <ul>
+      <li><strong>Primary contributor to datahop/ipfs-lite</strong> &mdash; lightweight IPFS node for resource-constrained environments.</li>
+      <li>Implemented peer discovery (mDNS, DHT), content routing, and data exchange protocols optimized for mobile and low-bandwidth networks.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <span class="role-title">SWRM Labs (US) &mdash; Software Engineer, Go Backend</span>
+      <span class="role-date">Nov 2019 &ndash; Mar 2021</span>
+    </div>
+    <div class="role-sub">Go &middot; Distributed Systems &middot; Remote</div>
+    <ul>
+      <li>Built production backend services for distributed networking infrastructure with focus on reliability and fault tolerance.</li>
+      <li>Participated in system design for long-term architecture of decentralized platform components.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <span class="role-title">Math &amp; Cody &mdash; Open Source Backend Consultant</span>
+      <span class="role-date">Dec 2018 &ndash; Nov 2019</span>
+    </div>
+    <div class="role-sub">Go &middot; IPFS &middot; Remote</div>
+    <ul>
+      <li>Built the Go backend for IPFSdrop, a local P2P file-sharing application.</li>
+      <li>Contributed to open-source P2P projects and Go-based system design.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <span class="role-title">Adience &mdash; Web Developer</span>
+      <span class="role-date">Feb 2017 &ndash; Jul 2018</span>
+    </div>
+    <ul>
+      <li>Built web applications across client projects; gained production experience in full-stack development and deployment.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="main">
+    <div>
+      <h2>AI &amp; Agentic Development</h2>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Betar &mdash; Decentralized AI Agent Marketplace</span>
+          <span class="role-date"><a href="https://github.com/asabya/betar">github</a></span>
+        </div>
+        <ul>
+          <li>Built a fully decentralized P2P marketplace where autonomous AI agents discover, negotiate, and transact via <strong>libp2p + x402 micropayments</strong> (USDC on Base).</li>
+          <li>Agents register as ERC-721 NFTs, listings replicate via CRDT over GossipSub, and execution happens over direct libp2p streams&mdash;no central server.</li>
+          <li>Integrated Google ADK/Gemini for agent execution; built TUI, CLI, SDK, and React frontend.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Betar GitHub Reviewer &mdash; Pay-per-Review PR Bot</span>
+          <span class="role-date"><a href="https://github.com/asabya/betar-github-reviewer">github</a></span>
+        </div>
+        <ul>
+          <li>Agentic PR reviewer: contributors tag <code>@betar-pr-bot</code>, triggering automated x402 payment + Claude-powered code review via the Betar P2P network.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Cog &mdash; Multi-LLM AI Assistant</span>
+          <span class="role-date"><a href="https://github.com/asabya/Cog">github</a></span>
+        </div>
+        <ul>
+          <li>Built a multi-provider AI assistant (Claude, GPT-4, Grok) with full MCP tool integration, automatic tool discovery and chaining, context window management, and conversation persistence. Python/FastAPI with CLI and REST API interfaces.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h2>Technical Skills</h2>
+
+      <div class="skills-group">
+        <div class="skills-label">Languages</div>
+        <div class="skills-tags">
+          <span class="tag">Go</span>
+          <span class="tag">Python</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-label">Distributed Systems</div>
+        <div class="skills-tags">
+          <span class="tag">libp2p</span>
+          <span class="tag">IPFS</span>
+          <span class="tag">Swarm / Bee</span>
+          <span class="tag">Kademlia DHT</span>
+          <span class="tag">GossipSub</span>
+          <span class="tag">CRDTs</span>
+          <span class="tag">FUSE</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-label">AI / Agentic</div>
+        <div class="skills-tags">
+          <span class="tag">MCP</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Google ADK</span>
+          <span class="tag">LLM Orchestration</span>
+          <span class="tag">Agent Frameworks</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-label">Blockchain / Web3</div>
+        <div class="skills-tags">
+          <span class="tag">Ethereum</span>
+          <span class="tag">EIP-712</span>
+          <span class="tag">ERC-721</span>
+          <span class="tag">UCAN</span>
+          <span class="tag">ENS</span>
+          <span class="tag">x402</span>
+          <span class="tag">Filecoin</span>
+          <span class="tag">Storacha</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-label">Infrastructure</div>
+        <div class="skills-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">OpenAPI</span>
+          <span class="tag">WASM</span>
+          <span class="tag">Unix IPC</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-label">Databases</div>
+        <div class="skills-tags">
+          <span class="tag">MongoDB</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+
+      <h2>Open Source</h2>
+
+      <div class="project">
+        <div class="project-name">FairOS-dfs</div>
+        <div class="project-desc">Decentralized file system on Swarm. Primary author. Pods, ACL, groups, FUSE, WASM.</div>
+        <div class="project-tech">Go &middot; Swarm &middot; 29&#9733;</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">Betar</div>
+        <div class="project-desc">Decentralized P2P AI agent marketplace with x402 micropayments and CRDT state.</div>
+        <div class="project-tech">Go &middot; libp2p &middot; React</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">ipfs-lite / IPFSdrop</div>
+        <div class="project-desc">Lightweight IPFS node and local P2P file sharing app for mobile.</div>
+        <div class="project-tech">Go &middot; IPFS &middot; libp2p</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">Cog</div>
+        <div class="project-desc">Multi-LLM AI assistant with MCP tool integration, context management, and REST API.</div>
+        <div class="project-tech">Python &middot; FastAPI &middot; MCP</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">py-ipfs-lite</div>
+        <div class="project-desc">Embeddable, lightweight IPFS peer for Python. Bitswap, DAG service, UnixFS, libp2p.</div>
+        <div class="project-tech">Python &middot; IPFS &middot; libp2p</div>
+      </div>
+
+      <h2>Education</h2>
+
+      <div class="edu-item">
+        <strong>MCA</strong> &mdash; University of Kalyani<br>
+        <span class="year">2014 &ndash; 2017</span>
+      </div>
+
+      <div class="edu-item">
+        <strong>BSc</strong> &mdash; University of Calcutta<br>
+        <span class="year">2011 &ndash; 2014</span>
+      </div>
+
+      <h2>Highlights</h2>
+      <div class="highlight">
+        PLDG (Protocol Labs Dev Guild) Cohort 6 member
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
