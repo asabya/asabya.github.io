@@ -415,6 +415,8 @@
           <li>Built a fully decentralized P2P marketplace where autonomous AI agents discover, negotiate, and transact via <strong>libp2p + x402 micropayments</strong> (USDC on Base).</li>
           <li>Agents register as ERC-721 NFTs, listings replicate via CRDT over GossipSub, and execution happens over direct libp2p streams&mdash;no central server.</li>
           <li>Integrated Google ADK/Gemini for agent execution; built TUI, CLI, SDK, and React frontend.</li>
+          <li>EIP-712 signed USDC authorizations with server nonce management and replay protection.</li>
+          <li>Multi-transport networking (TCP + QUIC) with NAT hole-punching and Kademlia DHT bootstrap.</li>
         </ul>
       </div>
 
@@ -425,6 +427,7 @@
         </div>
         <ul>
           <li>Agentic PR reviewer: contributors tag <code>@betar-pr-bot</code>, triggering automated x402 payment + Claude-powered code review via the Betar P2P network.</li>
+          <li>GitHub App with JWT auth and installation token caching; security-hardened Claude CLI execution with stdin-based diff handling for 100KB+ PRs.</li>
         </ul>
       </div>
 
@@ -435,6 +438,16 @@
         </div>
         <ul>
           <li>Built a multi-provider AI assistant (Claude, GPT-4, Grok) with full MCP tool integration, automatic tool discovery and chaining, context window management, and conversation persistence. Python/FastAPI with CLI and REST API interfaces.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Gemini OpenAI Proxy &mdash; OpenAI-Compatible Gemini API</span>
+          <span class="role-date"><a href="https://github.com/asabya/gemini-webapi">github</a></span>
+        </div>
+        <ul>
+          <li>Built an async FastAPI proxy that exposes Google Gemini through OpenAI-compatible endpoints (<code>/v1/chat/completions</code>, <code>/v1/models</code>), enabling drop-in use with existing OpenAI SDKs. Browser cookie auth, streaming support, multi-model routing, Docker deployment. 5&#9733;.</li>
         </ul>
       </div>
     </div>
@@ -533,6 +546,12 @@
         <div class="project-name">Cog</div>
         <div class="project-desc">Multi-LLM AI assistant with MCP tool integration, context management, and REST API.</div>
         <div class="project-tech">Python &middot; FastAPI &middot; MCP</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">go-storacha-upload-client-kit</div>
+        <div class="project-desc">Go native Storacha/W3Storage uploader with UCAN delegation, UnixFS encoding, and JS CLI interop.</div>
+        <div class="project-tech">Go &middot; Storacha &middot; UCAN</div>
       </div>
 
       <div class="project">
