@@ -335,8 +335,8 @@
     decentralized storage, and P2P networking infrastructure.
     Primary author of FairOS-dfs and contributor to Ethereum Swarm's Bee client.
     Now applying deep protocol-level systems expertise to AI agent
-    infrastructure&mdash;building decentralized agent marketplaces, MCP tool
-    servers, and LLM orchestration systems.
+    infrastructure&mdash;building decentralized agent marketplaces, local memory
+    systems, MCP servers, and autonomous coding workflows.
   </p>
 
   <div class="main">
@@ -408,26 +408,35 @@
 
       <div class="role">
         <div class="role-header">
+          <span class="role-title">Nightmanager &mdash; Spec-Driven Pi Agent Workflow</span>
+          <span class="role-date"><a href="https://github.com/asabya/nightmanager">github</a></span>
+        </div>
+        <ul>
+          <li>Built a Pi extension/package that turns intent into specs, vertical TODOs, delegated subagent implementation, validated commits, and reviewable PRs.</li>
+          <li>Designed finder/oracle/librarian/worker/manager handoffs, lean prompt loading, audit artifacts, and unit/integration/e2e test coverage.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Picobrain &mdash; Local Semantic Memory for AI Agents</span>
+          <span class="role-date"><a href="https://github.com/asabya/picobrain">github</a></span>
+        </div>
+        <ul>
+          <li>Built a local MCP memory server in Go using SQLite, sqlite-vec, local embeddings, structured thought/claim storage, semantic search, and import/export.</li>
+          <li>Added graph memory primitives, typed relationships, neighbor/path queries, SpaCy sidecar health checks, Docker/Goreleaser releases, and Pi extension tools.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
           <span class="role-title">Betar &mdash; Decentralized AI Agent Marketplace</span>
           <span class="role-date"><a href="https://github.com/asabya/betar">github</a></span>
         </div>
         <ul>
           <li>Built a fully decentralized P2P marketplace where autonomous AI agents discover, negotiate, and transact via <strong>libp2p + x402 micropayments</strong> (USDC on Base).</li>
           <li>Agents register as ERC-721 NFTs, listings replicate via CRDT over GossipSub, and execution happens over direct libp2p streams&mdash;no central server.</li>
-          <li>Integrated Google ADK/Gemini for agent execution; built TUI, CLI, SDK, and React frontend.</li>
-          <li>EIP-712 signed USDC authorizations with server nonce management and replay protection.</li>
-          <li>Multi-transport networking (TCP + QUIC) with NAT hole-punching and Kademlia DHT bootstrap.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Betar GitHub Reviewer &mdash; Pay-per-Review PR Bot</span>
-          <span class="role-date"><a href="https://github.com/asabya/betar-github-reviewer">github</a></span>
-        </div>
-        <ul>
-          <li>Agentic PR reviewer: contributors tag <code>@betar-pr-bot</code>, triggering automated x402 payment + Claude-powered code review via the Betar P2P network.</li>
-          <li>GitHub App with JWT auth and installation token caching; security-hardened Claude CLI execution with stdin-based diff handling for 100KB+ PRs.</li>
+          <li>Integrated Google ADK/Gemini, TUI, CLI, SDK, React frontend, EIP-712 USDC authorizations, and TCP/QUIC networking with DHT bootstrap.</li>
         </ul>
       </div>
 
@@ -481,6 +490,7 @@
         <div class="skills-label">AI / Agentic</div>
         <div class="skills-tags">
           <span class="tag">MCP</span>
+          <span class="tag">Agent Memory</span>
           <span class="tag">Claude API</span>
           <span class="tag">OpenAI API</span>
           <span class="tag">Google ADK</span>
@@ -507,6 +517,7 @@
         <div class="skills-label">Infrastructure</div>
         <div class="skills-tags">
           <span class="tag">Docker</span>
+          <span class="tag">Pi Extensions</span>
           <span class="tag">REST APIs</span>
           <span class="tag">OpenAPI</span>
           <span class="tag">WASM</span>
@@ -517,12 +528,26 @@
       <div class="skills-group">
         <div class="skills-label">Databases</div>
         <div class="skills-tags">
+          <span class="tag">SQLite</span>
+          <span class="tag">sqlite-vec</span>
           <span class="tag">MongoDB</span>
           <span class="tag">MySQL</span>
         </div>
       </div>
 
       <h2>Open Source</h2>
+
+      <div class="project">
+        <div class="project-name">Picobrain</div>
+        <div class="project-desc">Local semantic memory and graph store for agents, exposed over MCP.</div>
+        <div class="project-tech">Go &middot; SQLite &middot; MCP</div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">Nightmanager</div>
+        <div class="project-desc">Spec-driven Pi workflow for AFK agent implementation with verified commits.</div>
+        <div class="project-tech">TypeScript &middot; Pi &middot; Agents</div>
+      </div>
 
       <div class="project">
         <div class="project-name">FairOS-dfs</div>
@@ -546,18 +571,6 @@
         <div class="project-name">Cog</div>
         <div class="project-desc">Multi-LLM AI assistant with MCP tool integration, context management, and REST API.</div>
         <div class="project-tech">Python &middot; FastAPI &middot; MCP</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">go-storacha-upload-client-kit</div>
-        <div class="project-desc">Go native Storacha/W3Storage uploader with UCAN delegation, UnixFS encoding, and JS CLI interop.</div>
-        <div class="project-tech">Go &middot; Storacha &middot; UCAN</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">py-ipfs-lite</div>
-        <div class="project-desc">Embeddable, lightweight IPFS peer for Python. Bitswap, DAG service, UnixFS, libp2p.</div>
-        <div class="project-tech">Python &middot; IPFS &middot; libp2p</div>
       </div>
 
       <h2>Education</h2>
