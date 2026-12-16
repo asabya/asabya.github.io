@@ -127,7 +127,7 @@
     font-family: var(--sans);
     font-size: 9.5px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink);
     margin: 18px 0 8px;
@@ -172,6 +172,12 @@
     color: var(--ink-muted);
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .role-org {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 1px;
   }
 
   .role-sub {
@@ -276,7 +282,14 @@
     margin-top: 2px;
   }
 
-  /* Education & Highlights */
+  .project-tech a { color: var(--ink-muted); }
+
+  /* Full-width project list below the grid */
+  .projects .role-date a { color: var(--ink-muted); }
+
+  .nw { white-space: nowrap; }
+
+  /* Education */
   .edu-item {
     margin-bottom: 5px;
     font-size: 11.5px;
@@ -294,12 +307,6 @@
     color: var(--ink-muted);
   }
 
-  .highlight {
-    font-size: 11px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-  }
-
   /* ================================================================
      PRINT
      ================================================================ */
@@ -307,8 +314,7 @@
     body { padding: 0; background: white; }
     .tag { background: #f9fafb; border-color: #d1d5db; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .page-break { break-before: page; page-break-before: always; }
-    .role, .project { break-inside: avoid; page-break-inside: avoid; }
+    .role, .project, .skills-group, .edu-item { break-inside: avoid; page-break-inside: avoid; }
     h2 { break-after: avoid; page-break-after: avoid; }
   }
 </style>
@@ -331,12 +337,12 @@
   </div>
 
   <p class="summary">
-    Senior Go engineer with 9+ years building P2P networking, decentralized
-    storage and backend services on libp2p, IPFS and Ethereum Swarm.
-    Primary author of FairOS-dfs; contributor to Swarm's Bee client and py-libp2p.
-    Currently leading the team building an agent marketplace and runtime on
-    Kubernetes, and building a Rust agentic operating system, local memory
-    systems, MCP servers and autonomous coding workflows.
+    Senior Go engineer building P2P networking, decentralized storage and backend
+    services on libp2p, IPFS and Ethereum Swarm since 2018; 9+ years in software.
+    Primary author of FairOS-dfs (85% of commits) and a <span class="nw">py-libp2p</span>
+    contributor through Protocol Labs' PLDG. Leads the platform team behind an agent
+    marketplace and runtime on Kubernetes; builds agent tooling on the side: a Rust agentic
+    operating system, MCP agent memory and spec-driven coding workflows.
   </p>
 
   <div class="main">
@@ -345,138 +351,108 @@
 
       <div class="role">
         <div class="role-header">
-          <span class="role-title">Mobius Networks Pvt. Ltd. &mdash; Senior Go Engineer &amp; Team Lead</span>
+          <span class="role-title">Senior Go Engineer &amp; Team Lead</span>
           <span class="role-date">Jun 2026 &ndash; Present</span>
         </div>
-        <div class="role-sub">Go &middot; Python &middot; Kubernetes &middot; Istio &middot; SPIFFE / mTLS &middot; Remote</div>
+        <div class="role-org">Mobius Networks Pvt. Ltd. &middot; Remote</div>
+        <div class="role-sub">Go &middot; Python &middot; Kubernetes &middot; Istio &middot; SPIFFE / mTLS</div>
         <ul>
-          <li><strong>Lead the platform team</strong>: own technical direction and architecture, review PRs, and set engineering standards.</li>
+          <li><strong>Lead the platform team</strong>: set technical direction, architecture and engineering standards; review PRs; 249 merged PRs authored.</li>
           <li><strong>Omega Marketplace</strong> &mdash; built the Go marketplace that routes jobs to compute, inference and LLM offers: offer catalog, tenant ACL, Identity and Egress services, and async provider tasks.</li>
-          <li>Built <strong>omega-runtime</strong> in Python across seven epics: a long-running loop that dispatches marketplace jobs and admits verified receipts into a signed hypergraph store, with SPIFFE identity, mTLS and OTel.</li>
-          <li>Built kind + Istio replicas of production clusters for end-to-end tests; shipped TEDaaS (Go + Solidity on Besu) releases.</li>
+          <li>Built <strong>omega-runtime</strong> in Python: a long-running loop that dispatches marketplace jobs and admits verified receipts into a signed hypergraph store, with SPIFFE identity, mTLS and OpenTelemetry.</li>
+          <li>Built kind + Istio replicas of prod clusters for end-to-end tests; shipped releases of the TEDaaS service (Go + Solidity on Besu).</li>
         </ul>
       </div>
 
       <div class="role">
         <div class="role-header">
-          <span class="role-title">Datafund (EU) &mdash; Lead Engineer, Decentralized Storage</span>
+          <span class="role-title">Open-Source &amp; Agent Tooling</span>
+          <span class="role-date">Sep 2025 &ndash; May 2026</span>
+        </div>
+        <div class="role-org">Independent &middot; Remote</div>
+        <div class="role-sub">Go &middot; Python &middot; libp2p &middot; IPFS &middot; MCP</div>
+        <ul>
+          <li><strong>PL Dev Guild (PLDG) Cohort 6</strong>, Jan&ndash;Mar 2026: Protocol Labs' mentored, paid program for libp2p, IPFS and Filecoin contributors. Merged NAT address discovery (ObservedAddrManager), announce addresses and yamux fixes into <span class="nw">py-libp2p</span>.</li>
+          <li>Built Betar (P2P agent marketplace), Picobrain (MCP agent memory) and Nightmanager (spec-driven coding workflow); see below.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Lead Engineer, Decentralized Storage</span>
           <span class="role-date">Nov 2021 &ndash; Aug 2025</span>
         </div>
-        <div class="role-sub">Go &middot; Swarm &middot; Ethereum &middot; Remote</div>
+        <div class="role-org">Datafund (EU) &middot; Remote</div>
+        <div class="role-sub">Go &middot; Swarm &middot; Ethereum</div>
         <ul>
-          <li><strong>Primary author of FairOS-dfs</strong> &mdash; decentralized file system built on Swarm; 29 stars, 12 forks, Apache-2.0.</li>
-          <li>Architected pod-based storage, user management, ACL (Access Control Trie), group drives, and ENS-based authentication from the ground up.</li>
+          <li><strong>Primary author of <span class="nw">FairOS-dfs</span></strong>, a decentralized file system on Swarm.</li>
+          <li>Architected pod-based storage, user management, ACL (Access Control Trie), group drives and ENS-based authentication.</li>
           <li>Built HTTP REST API layer with OpenAPI docs, WASM compilation target, and FUSE client for desktop mounting.</li>
-          <li>Contributed upstream fixes to <strong>ethersphere/bee</strong> (Swarm's Go client).</li>
+          <li>Contributed a fix to <strong>ethersphere/bee</strong> (Swarm's Go client).</li>
           <li>Implemented Web3 data assetization workflows and Git integration for decentralized repo storage.</li>
         </ul>
       </div>
 
       <div class="role">
         <div class="role-header">
-          <span class="role-title">Datahop Labs (UK) &mdash; Go Engineer, P2P / IPFS</span>
+          <span class="role-title">Go Engineer, P2P / IPFS</span>
           <span class="role-date">Apr 2021 &ndash; Mar 2023</span>
         </div>
-        <div class="role-sub">Go &middot; IPFS &middot; libp2p &middot; Contract / Remote</div>
+        <div class="role-org">Datahop Labs (UK) &middot; Contract, Remote</div>
+        <div class="role-sub">Go &middot; IPFS &middot; libp2p</div>
         <ul>
-          <li><strong>Primary contributor to datahop/ipfs-lite</strong> &mdash; lightweight IPFS node for resource-constrained environments.</li>
+          <li><strong>Primary contributor to <span class="nw">datahop/ipfs-lite</span></strong> &mdash; lightweight IPFS node for resource-constrained environments.</li>
           <li>Implemented peer discovery (mDNS, DHT), content routing, and data exchange protocols for mobile and low-bandwidth networks.</li>
         </ul>
       </div>
 
       <div class="role">
         <div class="role-header">
-          <span class="role-title">SWRM Labs (US) &mdash; Software Engineer, Go Backend</span>
+          <span class="role-title">Software Engineer, Go Backend</span>
           <span class="role-date">Nov 2019 &ndash; Mar 2021</span>
         </div>
-        <div class="role-sub">Go &middot; Distributed Systems &middot; Remote</div>
+        <div class="role-org">SWRM Labs (US) &middot; Remote</div>
+        <div class="role-sub">Go &middot; IPFS &middot; libp2p &middot; CRDTs &middot; BoltDB</div>
         <ul>
-          <li>Built production backend services for distributed networking infrastructure with focus on reliability and fault tolerance.</li>
-          <li>Participated in system design for long-term architecture of decentralized platform components.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Math &amp; Cody &mdash; Open Source Backend Consultant</span>
-          <span class="role-date">Dec 2018 &ndash; Nov 2019</span>
-        </div>
-        <div class="role-sub">Go &middot; IPFS &middot; Remote</div>
-        <ul>
-          <li>Built the Go backend for IPFSdrop, a local P2P file-sharing application.</li>
-          <li>Contributed to open-source P2P projects and Go-based system design.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Adience &mdash; Web Developer</span>
-          <span class="role-date">Feb 2017 &ndash; Jul 2018</span>
-        </div>
-        <ul>
-          <li>Built web applications across client projects; gained production experience in full-stack development and deployment.</li>
-        </ul>
-      </div>
-
-      <h2>AI &amp; Agentic Development</h2>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Agency &mdash; Personal Agentic Operating System</span>
-          <span class="role-date">Rust &middot; 2026</span>
-        </div>
-        <ul>
-          <li>Building in Rust a daemon that runs AI agents on one person's work. Each area is a <strong>Factory defined as code</strong> (repos, tracker, skills, standards); Runs take a GitHub issue, Jira story or PR through staged flows to reviewed PRs with evidence.</li>
-          <li>Every outward action goes through <strong>Action Rules</strong> and operator-approved Action Cards. Sandboxed execution, secrets store, Telegram and desktop surfaces; Claude, Codex and pi backends. Used daily on production repos.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Nightmanager &mdash; Spec-Driven Pi Agent Workflow</span>
-          <span class="role-date"><a href="https://github.com/asabya/nightmanager">github</a></span>
-        </div>
-        <ul>
-          <li>Built a Pi extension/package that turns intent into specs, vertical TODOs, delegated subagent implementation, validated commits, and reviewable PRs.</li>
-          <li>Designed finder/oracle/librarian/worker/manager handoffs, lean prompt loading, audit artifacts, and unit/integration/e2e test coverage.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Picobrain &mdash; Local Semantic Memory for AI Agents</span>
-          <span class="role-date"><a href="https://github.com/asabya/picobrain">github</a></span>
-        </div>
-        <ul>
-          <li>Built a local MCP memory server in Go using SQLite, sqlite-vec, local embeddings, structured thought/claim storage, semantic search, and import/export.</li>
-          <li>Added graph memory primitives, typed relationships, neighbor/path queries, SpaCy sidecar health checks, Docker/Goreleaser releases, and Pi extension tools.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Betar &mdash; Decentralized AI Agent Marketplace</span>
-          <span class="role-date"><a href="https://github.com/asabya/betar">github</a></span>
-        </div>
-        <ul>
-          <li>Built a fully decentralized P2P marketplace where autonomous AI agents discover, negotiate, and transact via <strong>libp2p + x402 micropayments</strong> (USDC on Base).</li>
-          <li>Agents register as ERC-721 NFTs, listings replicate via CRDT over GossipSub, and execution happens over direct libp2p streams&mdash;no central server.</li>
-          <li>Integrated Google ADK/Gemini, TUI, CLI, SDK, React frontend, EIP-712 USDC authorizations, and TCP/QUIC networking with DHT bootstrap.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
-          <span class="role-title">Gemini OpenAI Proxy &mdash; OpenAI-Compatible Gemini API</span>
-          <span class="role-date"><a href="https://github.com/asabya/gemini-webapi">github</a></span>
-        </div>
-        <ul>
-          <li>Built an async FastAPI proxy that exposes Google Gemini through OpenAI-compatible endpoints (<code>/v1/chat/completions</code>, <code>/v1/models</code>), enabling drop-in use with existing OpenAI SDKs. Browser cookie auth, streaming support, multi-model routing, Docker deployment. 5&#9733;.</li>
+          <li>Extended <strong><span class="nw">ss-ipfs-lite</span></strong>, an embeddable IPFS peer for IPLD apps, with WebSocket transport and JSON progress output.</li>
+          <li>Built pluggable storage backends for the <span class="nw">ss-store</span> interface on IPFS Datastore and BoltDB, with indexing, factories and a shared test suite.</li>
+          <li>Added indexing to <span class="nw">ants-db</span>, a CRDT key-value store over libp2p.</li>
         </ul>
       </div>
     </div>
 
     <div class="sidebar">
+      <h2>Open Source</h2>
+
+      <div class="project">
+        <div class="project-name"><span class="nw">FairOS-dfs</span></div>
+        <div class="project-desc">461 of 542 commits; 216 merged PRs.</div>
+        <div class="project-tech"><a href="https://github.com/fairDataSociety/fairOS-dfs">github.com/fairDataSociety/fairOS-dfs</a></div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">Fair Data Society</div>
+        <div class="project-desc">337 merged PRs across the org: dfs, Fairdrive desktop app, gomobile SDK, FairPass.</div>
+        <div class="project-tech"><a href="https://github.com/fairDataSociety">github.com/fairDataSociety</a></div>
+      </div>
+
+      <div class="project">
+        <div class="project-name"><span class="nw">py-libp2p</span></div>
+        <div class="project-desc">4 merged PRs through PLDG Cohort 6.</div>
+        <div class="project-tech"><a href="https://github.com/libp2p/py-libp2p">github.com/libp2p/py-libp2p</a></div>
+      </div>
+
+      <div class="project">
+        <div class="project-name"><span class="nw">datahop/ipfs-lite</span></div>
+        <div class="project-desc">37 merged PRs; 47 across Datahop repos.</div>
+        <div class="project-tech"><a href="https://github.com/datahop/ipfs-lite">github.com/datahop/ipfs-lite</a></div>
+      </div>
+
+      <div class="project">
+        <div class="project-name">Also merged upstream</div>
+        <div class="project-desc"><span class="nw">multiformats/py-multiaddr</span>, <span class="nw">sipeed/picoclaw</span> and a Storacha UCAN upload demo.</div>
+      </div>
+
       <h2>Technical Skills</h2>
 
       <div class="skills-group">
@@ -538,7 +514,6 @@
           <span class="tag">SPIFFE / mTLS</span>
           <span class="tag">OpenTelemetry</span>
           <span class="tag">Docker</span>
-          <span class="tag">Pi Extensions</span>
           <span class="tag">REST APIs</span>
           <span class="tag">OpenAPI</span>
           <span class="tag">WASM</span>
@@ -551,47 +526,24 @@
         <div class="skills-tags">
           <span class="tag">SQLite</span>
           <span class="tag">sqlite-vec</span>
+          <span class="tag">BoltDB</span>
           <span class="tag">MongoDB</span>
           <span class="tag">MySQL</span>
         </div>
       </div>
 
-      <h2>Open Source</h2>
+      <h2>Earlier Experience</h2>
 
-      <div class="project">
-        <div class="project-name">Picobrain</div>
-        <div class="project-desc">Local semantic memory and graph store for agents, exposed over MCP.</div>
-        <div class="project-tech">Go &middot; SQLite &middot; MCP</div>
+      <div class="edu-item">
+        <strong>Open Source Backend Consultant</strong><br>
+        Math &amp; Cody &middot; <span class="year">Dec 2018 &ndash; Nov 2019</span>
+        <div class="project-desc">Built the Go backend for IPFSdrop, a local P2P file-sharing app on IPFS.</div>
       </div>
 
-      <div class="project">
-        <div class="project-name">Nightmanager</div>
-        <div class="project-desc">Spec-driven Pi workflow for AFK agent implementation with verified commits.</div>
-        <div class="project-tech">TypeScript &middot; Pi &middot; 16&#9733;</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">FairOS-dfs</div>
-        <div class="project-desc">Decentralized file system on Swarm. Primary author. Pods, ACL, groups, FUSE, WASM.</div>
-        <div class="project-tech">Go &middot; Swarm &middot; 29&#9733;</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">Betar</div>
-        <div class="project-desc">Decentralized P2P AI agent marketplace with x402 micropayments and CRDT state.</div>
-        <div class="project-tech">Go &middot; libp2p &middot; React</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">ipfs-lite / IPFSdrop</div>
-        <div class="project-desc">Lightweight IPFS node and local P2P file sharing app for mobile.</div>
-        <div class="project-tech">Go &middot; IPFS &middot; libp2p</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name">Cog</div>
-        <div class="project-desc">Multi-LLM AI assistant with MCP tool integration, context management, and REST API.</div>
-        <div class="project-tech">Python &middot; FastAPI &middot; MCP</div>
+      <div class="edu-item">
+        <strong>Web Developer</strong><br>
+        Adience &middot; <span class="year">Feb 2017 &ndash; Jul 2018</span>
+        <div class="project-desc">Built full-stack web apps for clients.</div>
       </div>
 
       <h2>Education</h2>
@@ -605,13 +557,59 @@
         <strong>BSc</strong> &mdash; University of Calcutta<br>
         <span class="year">2011 &ndash; 2014</span>
       </div>
+    </div>
+  </div>
 
-      <h2>Highlights</h2>
-      <div class="edu-item">
-        <strong>PL Dev Guild (PLDG)</strong> &mdash; Cohort 6<br>
-        <span class="year">Jan &ndash; Mar 2026 &middot; 10 weeks</span>
-        <div class="highlight">Protocol Labs' mentored, paid program for open-source contributors to libp2p, IPFS and Filecoin. Contributed to py&#8209;libp2p: NAT address discovery (ObservedAddrManager), announce addresses and yamux fixes.</div>
+  <div class="projects">
+    <h2>AI &amp; Agentic Development</h2>
+
+    <div class="role">
+      <div class="role-header">
+        <span class="role-title">Agency &mdash; Personal Agentic Operating System</span>
+        <span class="role-date">private repo</span>
       </div>
+      <div class="role-sub">Rust &middot; 2026</div>
+      <ul>
+        <li>Building in Rust a daemon that runs AI agents on one person's work. Each area is a <strong>Factory defined as code</strong> (repos, tracker, skills, standards); Runs take a GitHub issue, Jira story or PR through staged flows to reviewed PRs with evidence.</li>
+        <li>Every outward action goes through <strong>Action Rules</strong> and <span class="nw">operator-approved</span> Action Cards. Sandboxed execution, secrets store, Telegram and desktop surfaces; Claude, Codex and pi agent backends. Used daily on production repos.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <span class="role-title">Nightmanager &mdash; Spec-Driven Workflow for the pi Coding Agent</span>
+        <span class="role-date"><a href="https://github.com/asabya/nightmanager">github.com/asabya/nightmanager</a></span>
+      </div>
+      <div class="role-sub">TypeScript &middot; pi</div>
+      <ul>
+        <li>Built an extension package for the pi coding agent that turns intent into specs, vertical TODOs, delegated subagent implementation, validated commits, and reviewable PRs.</li>
+        <li>Designed finder/oracle/librarian/worker/manager handoffs, lean prompt loading, audit artifacts and unit-to-e2e tests.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <span class="role-title">Picobrain &mdash; Local Semantic Memory for AI Agents</span>
+        <span class="role-date"><a href="https://github.com/asabya/picobrain">github.com/asabya/picobrain</a></span>
+      </div>
+      <div class="role-sub">Go &middot; SQLite &middot; sqlite-vec &middot; MCP</div>
+      <ul>
+        <li>Built a local MCP memory server in Go using SQLite, sqlite-vec, local embeddings, structured thought/claim storage, semantic search, and import/export.</li>
+        <li>Added graph memory primitives, typed relationships, neighbor/path queries, SpaCy sidecar health checks, Docker/Goreleaser releases, and pi integration tools.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <span class="role-title">Betar &mdash; Decentralized AI Agent Marketplace</span>
+        <span class="role-date"><a href="https://github.com/asabya/betar">github.com/asabya/betar</a></span>
+      </div>
+      <div class="role-sub">Go &middot; libp2p &middot; x402 &middot; React</div>
+      <ul>
+        <li>Built a fully decentralized P2P marketplace where autonomous AI agents discover, negotiate, and transact via <strong>libp2p + x402 micropayments</strong> (USDC on Base).</li>
+        <li>Agents register as <span class="nw">ERC-721</span> NFTs; listings replicate via CRDT over GossipSub; jobs run over direct libp2p streams.</li>
+        <li>Added Google ADK/Gemini agents, TUI, CLI, SDK, React UI, <span class="nw">EIP-712</span> USDC authorizations and DHT bootstrap.</li>
+      </ul>
     </div>
   </div>
 
