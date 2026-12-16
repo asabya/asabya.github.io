@@ -331,17 +331,31 @@
   </div>
 
   <p class="summary">
-    Senior Go engineer with 8+ years building production distributed systems,
+    Senior Go engineer with 9+ years building production distributed systems,
     decentralized storage, and P2P networking infrastructure.
     Primary author of FairOS-dfs and contributor to Ethereum Swarm's Bee client.
     Now applying deep protocol-level systems expertise to AI agent
-    infrastructure&mdash;building decentralized agent marketplaces, local memory
-    systems, MCP servers, and autonomous coding workflows.
+    infrastructure&mdash;building agent marketplaces and runtimes on Kubernetes,
+    a Rust agentic operating system, local memory systems, MCP servers, and
+    autonomous coding workflows.
   </p>
 
   <div class="main">
     <div>
       <h2>Experience</h2>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Gaian Group &mdash; Senior Go Engineer, Platform</span>
+          <span class="role-date">Jun 2026 &ndash; Present</span>
+        </div>
+        <div class="role-sub">Go &middot; Kubernetes &middot; Istio &middot; SPIFFE / mTLS &middot; Remote</div>
+        <ul>
+          <li><strong>Omega Marketplace</strong> &mdash; built the Go marketplace that routes jobs to compute, inference and LLM offers: offer catalog, tenant ACL, Identity and Egress services, async provider tasks, and federated credentials with the Mobius Security Fabric.</li>
+          <li>Took <strong>omega-runtime</strong> from spec to ship: SPIFFE identity, mTLS control API, a ten-step receipt verification pipeline, OpenTelemetry, supply-chain hardened images and a crash harness.</li>
+          <li>Built local kind + Istio replicas of the production clusters for end-to-end tests; gated every PR with CI conformance, drift and ruleset checks. Shipped TEDaaS (Go + Solidity on Hyperledger Besu) and UnifiedInfra releases.</li>
+        </ul>
+      </div>
 
       <div class="role">
         <div class="role-header">
@@ -404,7 +418,18 @@
         </ul>
       </div>
 
-      <h2 class="page-break">AI &amp; Agentic Development</h2>
+      <h2>AI &amp; Agentic Development</h2>
+
+      <div class="role">
+        <div class="role-header">
+          <span class="role-title">Agency &mdash; Personal Agentic Operating System</span>
+          <span class="role-date">Rust &middot; 2026</span>
+        </div>
+        <ul>
+          <li>Building in Rust a daemon that runs AI agents on one person's work. Each area is a <strong>Factory defined as code</strong> (repos, tracker, skills, standards); Runs take a GitHub issue, Jira story or PR through staged flows to reviewed PRs with evidence.</li>
+          <li>Every outward action goes through <strong>Action Rules</strong> and operator-approved Action Cards. Sandboxed execution, secrets store, Telegram and desktop surfaces; Claude, Codex and pi backends. Used daily on production repos.</li>
+        </ul>
+      </div>
 
       <div class="role">
         <div class="role-header">
@@ -442,16 +467,6 @@
 
       <div class="role">
         <div class="role-header">
-          <span class="role-title">Cog &mdash; Multi-LLM AI Assistant</span>
-          <span class="role-date"><a href="https://github.com/asabya/Cog">github</a></span>
-        </div>
-        <ul>
-          <li>Built a multi-provider AI assistant (Claude, GPT-4, Grok) with full MCP tool integration, automatic tool discovery and chaining, context window management, and conversation persistence. Python/FastAPI with CLI and REST API interfaces.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-header">
           <span class="role-title">Gemini OpenAI Proxy &mdash; OpenAI-Compatible Gemini API</span>
           <span class="role-date"><a href="https://github.com/asabya/gemini-webapi">github</a></span>
         </div>
@@ -468,6 +483,7 @@
         <div class="skills-label">Languages</div>
         <div class="skills-tags">
           <span class="tag">Go</span>
+          <span class="tag">Rust</span>
           <span class="tag">Python</span>
           <span class="tag">TypeScript</span>
         </div>
@@ -508,6 +524,7 @@
           <span class="tag">UCAN</span>
           <span class="tag">ENS</span>
           <span class="tag">x402</span>
+          <span class="tag">Hyperledger Besu</span>
           <span class="tag">Filecoin</span>
           <span class="tag">Storacha</span>
         </div>
@@ -516,6 +533,10 @@
       <div class="skills-group">
         <div class="skills-label">Infrastructure</div>
         <div class="skills-tags">
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Istio</span>
+          <span class="tag">SPIFFE / mTLS</span>
+          <span class="tag">OpenTelemetry</span>
           <span class="tag">Docker</span>
           <span class="tag">Pi Extensions</span>
           <span class="tag">REST APIs</span>
@@ -546,7 +567,7 @@
       <div class="project">
         <div class="project-name">Nightmanager</div>
         <div class="project-desc">Spec-driven Pi workflow for AFK agent implementation with verified commits.</div>
-        <div class="project-tech">TypeScript &middot; Pi &middot; Agents</div>
+        <div class="project-tech">TypeScript &middot; Pi &middot; 16&#9733;</div>
       </div>
 
       <div class="project">
